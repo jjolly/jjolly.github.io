@@ -326,9 +326,10 @@ lists links back here.
   The original is open on Archive.org.
 
 [^how]: Every attribution on this page was verified against a real
-source in October and November 2026. "Attributed" means the saying is
-universally associated with the name but no primary source survives —
-the usual condition of engineering law.
+source; the most recent verification pass was November 2026.
+"Attributed" means the saying is universally associated with the name
+but no primary source survives — the usual condition of engineering
+law.
 
 [^king]: W. J. King, *The Unwritten Laws of Engineering*
 ([Mechanical Engineering, May–July 1944](https://archive.org/details/the-unwritten-laws-of-engineering)).
