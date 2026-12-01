@@ -67,6 +67,9 @@ to the canon that keeps them.[^how]
 - <a id="law-sturgeon"></a>Ninety percent of everything is crap. —
   [*Sturgeon's Law*](#the-named-laws)
 - Every process exists because something terrible happened once.
+- <a id="law-chesterton"></a>Don't ever take a fence down until you know
+  the reason why it was put up. —
+  [*Chesterton's Fence*](#the-named-laws)[^chesterton]
 - The unit you didn't convert is the one that loses the
   spacecraft.[^mco]
 - The most dangerous words in engineering are: "Nobody would ever do
@@ -113,6 +116,8 @@ to the canon that keeps them.[^how]
 - No matter how well it works, assume it's broken somewhere.
 - If you didn't test it, it doesn't work.
 - If you only tested it once, it doesn't work.
+- You are not finished yet. Testing is never finished, only
+  abandoned.[^dijkstra]
 - If it works on your machine, that's where it belongs.[^docker]
 - The bug is never where you first think it is.
 - The harder you insist "that can't be the problem," the more likely
@@ -250,6 +255,15 @@ to the canon that keeps them.[^how]
 - The root cause is usually human, even when the symptom is technical.
 - Production gets a vote.
 
+## Contributors
+
+Some laws are found in the wild and carried here by others. The den
+thanks these colleagues at BYU:
+
+- Brian King — never deploy on a Friday.
+- Rod Payne — Chesterton's Fence.
+- Matt Milner — you are not finished yet.
+
 ## References
 
 ### The Named Laws
@@ -260,6 +274,7 @@ lists links back here.
 
 | Law | Author | Year | Lives above |
 |---|---|---|---|
+| [Chesterton's Fence](#law-chesterton) | G. K. Chesterton; short form via JFK | 1929 | [Systems](#systems) |
 | [Segal's Law](#law-segal) | San Diego Union, misattributed to Lee Segal | 1930 | [Estimation and Process](#estimation-and-process) |
 | [Heinrich's Law](#law-heinrich) | H. W. Heinrich | 1931 | [Safety](#safety) |
 | [Murphy's Law](#law-murphy) | Edward A. Murphy Jr. | 1949 | [Systems](#systems) |
@@ -311,9 +326,9 @@ lists links back here.
   The original is open on Archive.org.
 
 [^how]: Every attribution on this page was verified against a real
-source in October 2026. "Attributed" means the saying is universally
-associated with the name but no primary source survives — the usual
-condition of engineering law.
+source in October and November 2026. "Attributed" means the saying is
+universally associated with the name but no primary source survives —
+the usual condition of engineering law.
 
 [^king]: W. J. King, *The Unwritten Laws of Engineering*
 ([Mechanical Engineering, May–July 1944](https://archive.org/details/the-unwritten-laws-of-engineering)).
@@ -326,8 +341,8 @@ science."
 units (NASA) and US customary units (Lockheed Martin). The mission was
 286 days old.
 
-[^friday]: Folklore. The corollary is the proprietor's, and it was
-hard-won.
+[^friday]: Folklore, carried in by Brian King. The corollary is the
+proprietor's, and it was hard-won.
 
 [^torvalds]: Linus Torvalds, LKML, 13 Oct 2026, on rules against
 coding with AI — [archived verbatim](torvalds-ai-email.md);
@@ -339,6 +354,20 @@ X.'"
 Test"](https://open.substack.com/pub/adamkinzinger/p/public-safety-is-not-a-loyalty-test),
 16 Nov 2026 — on the military flight debrief, where "rank doesn't count
 in that room." The sentence is his; the tradition is older.
+
+[^chesterton]: G. K. Chesterton, *The Thing* (1929), "The Drift from
+Domesticity": "If you don't see the use of it, I certainly won't let
+you clear it away. Go away and think. Then, when you can come back and
+tell me that you do see the use of it, I may allow you to destroy it."
+The familiar short form is Kennedy's compression of the passage,
+ascribed to Chesterton in his 1945 notebook.
+
+[^dijkstra]: The proof: Edsger W. Dijkstra, "Notes on Structured
+Programming" (EWD249, 1970): "Program testing can be used to show the
+presence of bugs, but never to show their absence!" The phrasing
+descends from Paul Valéry, "Au sujet du Cimetière marin" (1933): "un
+ouvrage n'est jamais achevé… mais abandonné" — a work is never
+completed, only abandoned.
 
 [^heinrich]: H. W. Heinrich, *Industrial Accident Prevention* (1931).
 Modern safety research calls the ratios "the least tenable of his
