@@ -35,6 +35,8 @@ to the canon that keeps them.[^how]
 - <a id="law-hanlon"></a>Never attribute to malice that which is
   adequately explained by incompetence. — [*Hanlon's
   Razor*](#the-named-laws)
+- Once is a fluke, twice is a coincidence, three times is a
+  bug.[^goldfinger]
 
 ### Estimation and Process
 
@@ -369,6 +371,13 @@ presence of bugs, but never to show their absence!" The phrasing
 descends from Paul Valéry, "Au sujet du Cimetière marin" (1933): "un
 ouvrage n'est jamais achevé… mais abandonné" — a work is never
 completed, only abandoned.
+
+[^goldfinger]: The engineering form is folklore. It descends from Auric
+Goldfinger, quoting "a saying in Chicago," in Ian Fleming, *Goldfinger*
+(1959), ch. 14: "Mr. Bond, they have a saying in Chicago: Once is
+happenstance. Twice is coincidence. The third time it's enemy action."
+Engineers translated enemy action into bug; the original diagnosis
+stands.
 
 [^heinrich]: H. W. Heinrich, *Industrial Accident Prevention* (1931).
 Modern safety research calls the ratios "the least tenable of his
