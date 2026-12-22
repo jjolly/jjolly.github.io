@@ -349,10 +349,10 @@ units (NASA) and US customary units (Lockheed Martin). The mission was
 [^friday]: Folklore, carried in by Brian King. The corollary is the
 proprietor's, and it was hard-won.
 
-[^morning]: Also the proprietor's — but learned by observation rather
-than scar tissue: the day the destructive operation was scheduled for
-evening, and was not run, and the system was still there in the
-morning.
+[^morning]: Also the proprietor's. The caution was learned like the
+others — somewhere in forty-five years is a destructive operation run
+at end of day and regretted late into the evening. This time, for
+once, the lesson arrived before the operation did.
 
 [^torvalds]: Linus Torvalds, LKML, 13 Oct 2026, on rules against
 coding with AI — [archived verbatim](torvalds-ai-email.md);
