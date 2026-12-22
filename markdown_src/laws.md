@@ -143,6 +143,8 @@ to the canon that keeps them.[^how]
 - Never deploy on a Friday.[^friday]
 - Fight orders to deploy on a Friday as if your life (and your weekend)
   depend on it.
+- If it's the end of the day and you have a destructive operation, save
+  it for the morning.[^morning]
 - There are two kinds of systems: those that are down, and those that
   haven't gone down yet.
 - The customer experiences one system, not seventeen microservices.
@@ -346,6 +348,11 @@ units (NASA) and US customary units (Lockheed Martin). The mission was
 
 [^friday]: Folklore, carried in by Brian King. The corollary is the
 proprietor's, and it was hard-won.
+
+[^morning]: Also the proprietor's — but learned by observation rather
+than scar tissue: the day the destructive operation was scheduled for
+evening, and was not run, and the system was still there in the
+morning.
 
 [^torvalds]: Linus Torvalds, LKML, 13 Oct 2026, on rules against
 coding with AI — [archived verbatim](torvalds-ai-email.md);
