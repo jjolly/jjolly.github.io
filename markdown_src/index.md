@@ -23,6 +23,10 @@ In other words, what are you doing here? This is my badger's den!
 
 ## Journal
 
+### 23 Dec 2026
+
+Cameron sent me a link to the Bastion of the Turbofish, a Rust test file that guards a syntactic ambiguity behind thirty lines of gothic prose. I felt it worth preserving, so the den now has a [curiosities page](curiosities.md) with the turbofish as its founding exhibit. It remains undefeated.
+
 ### 16 Nov 2026
 
 "Frist snoe" of the season. I love it when I finally can cover that eyesore of a front yard. It won't last, but at least I get a day's reprieve from looking at it.
