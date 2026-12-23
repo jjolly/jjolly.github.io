@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="John Jolly" />
+  <meta name="dcterms.date" content="2026-12-23" />
+  <title>Engineering Curiosities</title>
+  <link rel="stylesheet" href="/src/reset.css" />
+  <link rel="stylesheet" href="/src/index.css" />
+</head>
+<body>
+<table class="header">
+  <tr>
+    <td colspan="2" rowspan="2" class="width-auto">
+      <h1 class="title">Engineering Curiosities</h1>
+      <span class="subtitle">Legendary source code and the humans behind
+it</span>
+    </td>
+    <th>Version</th>
+    <td class="width-min">v0.1.5</td>
+  </tr>
+  <tr>
+    <th>Updated</th>
+    <td class="width-min"><time style="white-space: pre;">2026-12-23</time></td>
+  </tr>
+  <tr>
+    <th class="width-min">Author</th>
+    <td class="width-auto"><a href="https://selfserving.systems"><cite>John
+Jolly</cite></a></td>
+    <th class="width-min">License</th>
+    <td>MIT</td>
+  </tr>
+</table>
+<label class="debug-toggle-label"><input type="checkbox" class="debug-toggle" /> Debug mode</label>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Contents</h2>
+<ul class="incremental">
+<li><a href="#the-bastion-of-the-turbofish"
+id="toc-the-bastion-of-the-turbofish">The Bastion of the
+Turbofish</a></li>
+<li><a href="#you-are-not-expected-to-understand-this"
+id="toc-you-are-not-expected-to-understand-this">“You are not expected
+to understand this”</a></li>
+<li><a href="#the-fast-inverse-square-root"
+id="toc-the-fast-inverse-square-root">The fast inverse square
+root</a></li>
+<li><a href="#knuths-warning" id="toc-knuths-warning">Knuth’s
+warning</a></li>
+</ul>
+</nav>
+<p>Some source code is worth keeping for what it does. A little of it is
+worth keeping for what it is. This is the second kind: a small museum of
+moments when engineers left something human in the machine, collected
+here because external references rot and this proprietor trusts his
+own.</p>
+<h2 id="the-bastion-of-the-turbofish">The Bastion of the Turbofish</h2>
+<p><em>rust-lang/rust, 2018. Brought to the den by the proprietor’s
+son.</em></p>
+<p>Deep in the Rust test suite stands a check-pass test whose entire
+purpose is to declare, in code, that the <code>::&lt;&gt;</code> generic
+annotation — the “turbofish” — shall never become optional. It guards
+against a syntactic ambiguity, and it does so as a thirty-line prose
+epic, a memorial, and a function whose variable names read as a
+sentence:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode rust"><code class="sourceCode rust"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">fn</span> main() <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> (the<span class="op">,</span> guardian<span class="op">,</span> stands<span class="op">,</span> resolute) <span class="op">=</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        (<span class="st">&quot;the&quot;</span><span class="op">,</span> <span class="st">&quot;Turbofish&quot;</span><span class="op">,</span> <span class="st">&quot;remains&quot;</span><span class="op">,</span> <span class="st">&quot;undefeated&quot;</span>)<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> _<span class="op">:</span> (<span class="dt">bool</span><span class="op">,</span> <span class="dt">bool</span>) <span class="op">=</span> (the(resolute))<span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The test closes:</p>
+<blockquote>
+<p>Here stands the Bastion of the Turbofish, a memorial to Anna Harren,
+Guardian Angel of these Hallowed Grounds. <code>&lt;3</code></p>
+</blockquote>
+<p>Harren coined “turbofish” for the shape of <code>::&lt;&gt;</code>;
+when a proposal (RFC 2527) sought to make the annotation optional, PR
+53562 landed this test as the everlasting counterargument. Once I was
+young and foolish, the author writes, and had the impudence to imagine
+that I could shake free from the coils by which that creature had us
+tightly bound. The creature won. <a
+href="https://github.com/rust-lang/rust/blob/main/tests/ui/parser/bastion-of-the-turbofish.rs">The
+full text is the test.</a></p>
+<h2 id="you-are-not-expected-to-understand-this">“You are not expected
+to understand this”</h2>
+<p><em>Sixth Edition Unix, 1975.</em></p>
+<p>The most famous comment in computing history sits in
+<code>slp.c</code> (Ken Thompson’s file) at line 325, at the end of an
+explanation of the process-exchange mechanism — the kernel swapping a
+process out mid-swap, a genuinely fiendish corner of Unix v6:</p>
+<blockquote>
+<p>You are not expected to understand this.</p>
+</blockquote>
+<p>Dennis Ritchie, twenty-seven years later, insisted it was friendlier
+than it reads: “intended as a remark in the spirit of ‘This won’t be on
+the exam’, rather than as an impudent challenge.” John Lions reprinted
+it in his legendary 1976 <em>Commentary on the Sixth Edition UNIX
+Operating System</em> — the most photocopied book in computer science,
+which AT&amp;T licensed under terms that forbade teaching from it, and a
+generation of students learned it anyway, after hours, from
+fifth-generation photocopies.</p>
+<h2 id="the-fast-inverse-square-root">The fast inverse square root</h2>
+<p><em>Quake III Arena, 1999.</em></p>
+<p>Before hardware had <code>rsqrtss</code>, the id Software programmers
+estimated 1/√x with an integer hack on the raw bits of a float —
+subtracting half the bit pattern from a magic constant. The comment on
+the critical line is unprintable in this den; the rest survives
+verbatim:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> Q_rsqrt<span class="op">(</span> <span class="dt">float</span> number <span class="op">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> i<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> x2<span class="op">,</span> y<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">float</span> threehalfs <span class="op">=</span> <span class="fl">1.5</span><span class="bu">F</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    x2 <span class="op">=</span> number <span class="op">*</span> <span class="dv">0</span><span class="er">.5F</span><span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    y  <span class="op">=</span> number<span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    i  <span class="op">=</span> <span class="op">*</span> <span class="op">(</span> <span class="dt">long</span> <span class="op">*</span> <span class="op">)</span> <span class="op">&amp;</span>y<span class="op">;</span>                       <span class="co">// evil floating point bit level hacking</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    i  <span class="op">=</span> <span class="bn">0x5f3759df</span> <span class="op">-</span> <span class="op">(</span> i <span class="op">&gt;&gt;</span> <span class="dv">1</span> <span class="op">);</span>               <span class="co">// [the author&#39;s feelings, unprintable]</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    y  <span class="op">=</span> <span class="op">*</span> <span class="op">(</span> <span class="dt">float</span> <span class="op">*</span> <span class="op">)</span> <span class="op">&amp;</span>i<span class="op">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    y  <span class="op">=</span> y <span class="op">*</span> <span class="op">(</span> threehalfs <span class="op">-</span> <span class="op">(</span> x2 <span class="op">*</span> y <span class="op">*</span> y <span class="op">)</span> <span class="op">);</span>   <span class="co">// 1st iteration</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">// y  = y * ( threehalfs - ( x2 * y * y ) );   // 2nd iteration, this can be removed</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y<span class="op">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Nobody knows who first wrote it; the code predates Quake and its
+author remains unidentified. The magic constant <code>0x5F3759DF</code>
+has been analyzed to death — including a peer-reviewed paper that
+computed the <em>optimal</em> constant and found id’s only marginally
+better than chance would dictate.</p>
+<h2 id="knuths-warning">Knuth’s warning</h2>
+<p><em>Donald Knuth, 1977.</em></p>
+<p>The close of a technical memo — “Notes on the van Emde Boas
+construction of priority deques: An instructive use of recursion” — and
+the most honest sentence ever written about proofs and programs:</p>
+<blockquote>
+<p>Beware of bugs in the above code; I have only proved it correct, not
+tried it.</p>
+</blockquote>
+<p>Knuth’s own Stanford FAQ confirms the memo and the line. Fifty years
+later, it remains the correct unit of skepticism for any code that has
+been verified but not yet betrayed you.</p>
+<hr />
+<p>Every exhibit here was verified against a real source; the most
+recent verification pass was December 2026.</p>
+    <div class="debug-grid"></div>
+  <script src="/src/index.js"></script>
+</body>
+</html>

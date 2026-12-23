@@ -14,6 +14,13 @@ This is Self-Serving Systems, your one-stop shop for all things you can't have. 
 
 In other words, what are you doing here? This is my badger's den!
 
+## Pages
+
+- [Engineering Laws](laws.md)
+- [Engineering Curiosities](curiosities.md)
+- [Linus Torvalds on Coding with AI](torvalds-ai-email.md)
+- [Résumé](resume.md)
+
 ## Journal
 
 ### 16 Nov 2026
